@@ -1,0 +1,127 @@
+EmpName		string	100	Kalyan
+MachineID	Number	1
+Date		string	100	12/1/16
+Date1		string	100	12/1/16
+Date2		string	100	12/1/16
+Date3		string	100	12/1/16
+Date4		string	100	12/1/16
+Date5		string	100	12/1/16
+Date6		string	100	12/1/16
+Date7		string	100	12/1/16
+Date8		string	100	12/1/16
+Date9		string	100	12/1/16
+Date10		string	100	12/1/16
+Date11		string	100	12/1/16
+Date12		string	100	12/1/16
+Date13		string	100	12/1/16
+Date14		string	100	12/1/16
+Date15		string	100	12/1/16
+Date16		string	100	12/1/16
+Date17		string	100	12/1/16
+Date18		string	100	12/1/16
+Date19		string	100	12/1/16
+Date20		string	100	12/1/16
+Date21		string	100	12/1/16
+Date22		string	100	12/1/16
+Date23		string	100	12/1/16
+Date24		string	100	12/1/16
+Date25		string	100	12/1/16
+Date26		string	100	12/1/16
+Date27		string	100	12/1/16
+Date28		string	100	12/1/16
+Date29		string	100	12/1/16
+Date30		string	100	12/1/16
+Date31		string	100	12/1/16
+In1		string	100	11:00 AM
+In2		string	100	11:00 AM
+In3		string	100	11:00 AM
+In4		string	100	11:00 AM
+In5		string	100	11:00 AM
+In6		string	100	11:00 AM
+In7		string	100	11:00 AM
+In8		string	100	11:00 AM
+In9		string	100	11:00 AM
+In10		string	100	11:00 AM
+In11		string	100	11:00 AM
+In12		string	100	11:00 AM
+In13		string	100	11:00 AM
+In14		string	100	11:00 AM
+In15		string	100	11:00 AM
+In16		string	100	11:00 AM
+In17		string	100	11:00 AM
+In18		string	100	11:00 AM
+In19		string	100	11:00 AM
+In20		string	100	11:00 AM
+In21		string	100	11:00 AM
+In22		string	100	11:00 AM
+In23		string	100	11:00 AM
+In24		string	100	11:00 AM
+In25		string	100	11:00 AM
+In26		string	100	11:00 AM
+In27		string	100	11:00 AM
+In28		string	100	11:00 AM
+In29		string	100	11:00 AM
+In30		string	100	11:00 AM
+In31		string	100	11:00 AM
+Out1		string	100	11:00 AM
+Out2		string	100	11:00 AM
+Out3		string	100	11:00 AM
+Out4		string	100	11:00 AM
+Out5		string	100	11:00 AM
+Out6		string	100	11:00 AM
+Out7		string	100	11:00 AM
+Out8		string	100	11:00 AM
+Out9		string	100	11:00 AM
+Out10		string	100	11:00 AM
+Out11		string	100	11:00 AM
+Out12		string	100	11:00 AM
+Out13		string	100	11:00 AM
+Out14		string	100	11:00 AM
+Out15		string	100	11:00 AM
+Out16		string	100	11:00 AM
+Out17		string	100	11:00 AM
+Out18		string	100	11:00 AM
+Out19		string	100	11:00 AM
+Out20		string	100	11:00 AM	
+Out21		string	100	11:00 AM
+Out22		string	100	11:00 AM
+Out23		string	100	11:00 AM
+Out24		string	100	11:00 AM
+Out25		string	100	11:00 AM
+Out26		string	100	11:00 AM
+Out27		string	100	11:00 AM
+Out28		string	100	11:00 AM
+Out29		string	100	11:00 AM
+Out30		string	100	11:00 AM
+Out31		string	100	11:00 AM
+Hr1		string	100	10:00
+Hr2		string	100	10:00
+Hr3		string	100	10:00
+Hr4		string	100	10:00
+Hr5		string	100	10:00
+Hr6		string	100	10:00
+Hr7		string	100	10:00
+Hr8		string	100	10:00
+Hr9		string	100	10:00
+Hr10		string	100	10:00	
+Hr11		string	100	10:00
+Hr12		string	100	10:00
+Hr13		string	100	10:00
+Hr14		string	100	10:00
+Hr15		string	100	10:00
+Hr16		string	100	10:00
+Hr17		string	100	10:00
+Hr18		string	100	10:00
+Hr19		string	100	10:00
+Hr20		string	100	10:00
+Hr21		string	100	10:00
+Hr22		string	100	10:00
+Hr23		string	100	10:00
+Hr24		string	100	10:00
+Hr25		string	100	10:00
+Hr26		string	100	10:00
+Hr27		string	100	10:00
+Hr28		string	100	10:00
+Hr29		string	100	10:00
+Hr30		string	100	10:00
+Hr31		string	100	10:00

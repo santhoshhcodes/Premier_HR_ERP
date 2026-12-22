@@ -1,0 +1,8 @@
+CompanyName	string	150	CompanyName
+LocationName	string	150	LocationName
+ExistingCode	string	100	ExistingCode
+FirstName	string	100	FirstName
+DOJ		string	100	20/03/2018
+DOR		string	100	20/03/2018
+CommAmt		string	100	2345.50
+        

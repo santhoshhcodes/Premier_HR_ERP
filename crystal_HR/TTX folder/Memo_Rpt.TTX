@@ -1,0 +1,17 @@
+Category	string	225	Staff
+Employee_Type	string	225	Staff
+Token_No	string	225	10054
+MachineID	string	225	10054
+EmpName		string	225	Sathish Basha
+DeptName	string	225	Auto Coner
+Memo_Date	string	225	12/08/2020
+Memo_Action	string	225	Suspension
+Memo_Issue	string	225	Policy Violation
+Suspen_Days	string	225	10
+Memo_Reason	string	225	This Employee Working Area not followup Company Policy
+Remarks		string	225	Remarks
+Memo_Status	string	225	1
+ApprovedBy	string	225	admin
+UserName	string	225	HR EDP
+
+

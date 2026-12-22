@@ -1,0 +1,17 @@
+ExisistingCode	string	20	123
+EmpName		string	50	siva
+DepartmentNm	string	40	SPG
+Designation	string	225	SPG
+Dateofjoining	string	20	12/4/23
+Total_Days		number		30
+Gross_Sal		number		2300.00
+Percent_Gross_Sal	number		23.80
+Bonus_Percent		number		12.50
+Bonus_Amt		number		2300.00
+Final_Bonus_Amt		number		2300.00
+LY_Final_Bonus_Amt	number		3500
+LY_Gross_Sal		number		4560
+LY_Bonus_Percent	number		13.5
+LY_Total_Days		number		234
+Base			number		275
+Voucher_Amt		number		2150.00

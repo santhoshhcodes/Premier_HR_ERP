@@ -1,0 +1,11 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+TransNo		string	100	TransNo
+Date		DateTime	12/12/2010 09:00 AM
+SNo		Number	1
+TokenID		string	100	DeptName
+MachineID	string	100	EmpType
+Reason		String	500	Reason	
+NoOFEmp		Number	10
+MedicalName	string	100	MedicalName
+Amount		Number	10      123

@@ -1,0 +1,16 @@
+ExisistingCode	string	20	123
+EmpName		string	50	siva
+DepartmentNm	string	40	SPG
+Designation	string	22	SPG
+Dateofjoining	string	20	12/4/23
+Experiance	string	20	1.2
+Worked_Days		number		30
+OT_Days			number		2300.00
+NFH_Days		number		23.80
+Bonus_Percent		number		12.50
+Round_Bonus		number		2345
+Bonus_Amt		number		2300.00
+Final_Bonus_Amt		number		2300.00
+Base			number		275
+Hostel_Stage		string	225	2nd Year
+Voucher_Days		number	24

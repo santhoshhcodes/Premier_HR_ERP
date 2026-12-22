@@ -1,0 +1,76 @@
+CompCode		String	100	J.V. GROUP
+LocCode			String	100	J.V. TAPES
+EmpPrefix			String	100	A
+EmpNo			String	100	100
+ExistingCode		String	100	100
+MachineID		String	100	100
+FirstName			String	700	P.GUNASARA
+LastName			String	700	PERATHAP
+MiddleInitial		String	50	P
+ShiftType			String	100	SHIFT
+Gender			String	100	MALE
+BirthDate			String	100	27/04/2011
+Age			String	100	32
+DOJ			String	100	27/04/2011
+MaritalStatus		String	100	Married
+CatName			String	100	STAFF
+SubCatName		String	100	OUTSIDER
+TypeName		String	100	OUT SIDE
+EmpStatus		String	100	On Roll
+IsActive			String	100	Yes
+DeptName			String	100	SPINNING
+Designation		String	100	PO
+PayPeriod_Desc		String	100	MONTHLY
+BaseSalary		String	20	10000.00
+PFNo			String	100	PF1213
+Nominee			String	700	SureshBabu
+ESINo			String	100	ESi23454
+StdWrkHrs		String	100	8
+OTEligible		String	100	Yes
+Nationality			String	100	Indian
+Qualification		String	100	B.E CS
+Certificate			String	700	Certificate Details
+FamilyDetails		String	700	Family Details
+Address1			String	100	Address1,Chennai
+Address2			String	100	Address2,Coimbatore
+RecuritmentThro		String	100	Mail
+IDMark1			String	100	Face
+IDMark2			String	100	Hand
+BloodGroup		String	100	B(+)
+Handicapped		String	100	No
+Height			String	100	6.5
+Weight			String	100	75
+BankName		String	100	IOB
+BranchCode		String	100	0163
+AccountNo		String	100	16031
+BusNo			String	100	201
+Refrence			String	100	Kalyan
+Permanent_Dist		String	100	Cbe
+Present_Dist		String	100	Erode
+Wages			String	100	Regular
+WeekOff			String	100	Sunday
+parentsMobile		String	100	9842068789
+EmployeeMobile		String	100	9842065879
+Adhar_No		String	40	444455556666
+EmpLevel		string	120	EmpLevel
+ReferalType		string	120	ReferalType
+WorkingDays		string	120	12345.0
+LevelDate		string	120	21/12/2017
+LeaveFrom1		string	120	12-JUL
+LeaveTo1		string	120	12-AUG
+Festival1		string	120	PONGAL
+Days1			string	120	10
+LeaveFrom2		string	120	13-JUN
+LeaveTo2		string	120	26-JUL
+Festival2		string	120	DIWALI
+Days2			string	120	25
+img		BLOB
+Add_Proof	BLOB
+ID_Proof	BLOB
+ID_Proof_3	BLOB
+ID_Proof_4	BLOB
+ID_Proof_5	BLOB
+ID_Proof_6	BLOB
+ID_Proof_7	BLOB
+ID_Proof_8	BLOB
+ID_Proof_9	BLOB

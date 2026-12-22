@@ -1,0 +1,11 @@
+EmpNo		string	50	HO1216
+ExisistingCode	string	225	HO1216
+EmpName		string	225	ISHWARIYA M
+DepartmentNm	string	225	SPINNING
+Designation	string	225	SIDER
+DOJ		string	20	22-01-2015
+Amount		number	10000.00
+AD_Date		string	20	04-04-2015
+Months		string	40	April
+Paid_Amount	number	5000.00
+img		BLOB

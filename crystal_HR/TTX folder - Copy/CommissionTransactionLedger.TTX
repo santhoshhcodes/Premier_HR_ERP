@@ -1,0 +1,20 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+ShiftDate	DateTime	12/12/2010 09:00 AM
+SNo		Number	1
+AgentName	string	100	DeptName
+MobileNo	string	100	EmpType
+Credit		Number	100	
+Debit 		Number	100	
+DeptName	String	100	SubCatName
+TokenNo		string	100	123
+DOJ		string	100	123
+Name		String	150	EmpName
+Scheme		String	100	123
+Balance		Number	100	
+
+
+
+
+
+

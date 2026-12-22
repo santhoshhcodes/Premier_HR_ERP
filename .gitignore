@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.vsidx
+*.sqlite
+Thumbs.db
+
+# NuGet packages (restored via packages.config)
+packages/
+
+# Sensitive / runtime data (DO NOT push to GitHub)
+Emp_Scan/
+Upload/
+web.config
+
+# Generated Excel / temp files in root
+/*.xls
+/*.xlsx
+/*.CSV

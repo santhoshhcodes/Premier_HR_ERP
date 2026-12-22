@@ -1,0 +1,16 @@
+﻿/* Write your custom CSS here */
+
+#notify_loader,#Download_loader,#datewise_loader
+{
+    display:    none;
+    position:   fixed;
+    z-index:    1000;
+    top:        0;
+    left:       0;
+    height:     100%;
+    width:      100%;
+    background: rgba( 255, 255, 255, .8 ) 
+                url('../img/ajax-loader.gif') 
+                50% 50% 
+                no-repeat;
+}

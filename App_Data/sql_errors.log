@@ -1,0 +1,1216 @@
+04/11/2026 11:48:50
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+select Date,ExistingCode,EmpName,Grade,DeptGrp as Department,DeptName as Sub_Department,IN_Time,Out_Time, isnull(Lunch_OUT,'') as Lunch_OUT,isnull(Lunch_IN,'') as Lunch_IN, (case when isnull(Lunch_OUT,'') <> '' And isnull(Lunch_IN,'') <> '' then (cast((DATEDIFF(MINUTE, CONVERT(TIME, Lunch_OUT), CONVERT(TIME, Lunch_IN)) / 60) as varchar(20)) + ':' + cast((DATEDIFF(MINUTE, CONVERT(TIME, Lunch_OUT), CONVERT(TIME, Lunch_IN)) % 60) as varchar(20))) else '' End) AS Total_hours from ( SELECT A.Attn_Date_Str as Date,A.ExistingCode,B.Wages as Grade,B.FirstName as EmpName,B.DeptGrp,B.DeptName,Multi_IN as IN_Time,Multi_OUT as Out_Time, PARSENAME(REPLACE(Multi_OUT, ',', '.'), 2) AS Lunch_OUT, (case when len(Multi_IN)<=8 then '' else PARSENAME(REPLACE(Multi_IN, ',', '.'), 1) end) AS Lunch_IN FROM Logtime_Days A inner join Employee_Mst B on A.CompCode=B.CompCode And A.LocCode=B.LocCode And A.ExistingCode=B.ExistingCode WHERE A.loccode = 'PSW' AND (Multi_IN <> '' or Multi_OUT <> '') And Attn_Date='18/10/2026') P Order by ExistingCode Asc 
+
+06/11/2026 18:24:20
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  and Empno='PWS000262' And IsActive='Yes'
+
+06/11/2026 18:24:46
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  And Empno='PWS000262' And IsActive='Yes'
+
+06/11/2026 18:24:53
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  And Empno='PWS000289' And IsActive='Yes'
+
+12/11/2026 18:05:54
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select EmpDet.Wages, 'PSW STAFF - ABS - ' + UPPER(Max(RTrim(SalDet.Month))) + ' ' + Max(Cast(RTrim(SalDet.Year) as varchar(10))) as Report_Heading, Cast(Sum(IsNull(Cast(SalDet.BasicAndDANew as decimal(18,2)),0)) as decimal(18,2)) as Basic, Cast(Sum(IsNull(Cast(SalDet.BasicHRA as decimal(18,2)),0)) as decimal(18,2)) as HRA, Cast(0 as decimal(18,2)) as BAM, Cast(0 as decimal(18,2)) as CA, Cast(Sum(IsNull(Cast(SalDet.Basic_Spl_Allowance as decimal(18,2)),0)) as decimal(18,2)) as SPA, Cast(0 as decimal(18,2)) as Super_Annuation, Cast(Sum(IsNull(Cast(SalDet.GrossEarnings as decimal(18,2)),0)) as decimal(18,2)) as Earnings, Cast(Sum(IsNull(Cast(SalDet.ProvidentFund as decimal(18,2)),0)) as decimal(18,2)) as PF, Cast(0 as decimal(18,2)) as VPF, Cast(Sum(IsNull(Cast(SalDet.ESI as decimal(18,2)),0)) as decimal(18,2)) as ESI, Cast(0 as decimal(18,2)) as HRD, Cast(0 as decimal(18,2)) as LIC, Cast(Sum(IsNull(Cast(SalDet.L_One as decimal(18,2)),0)) as decimal(18,2)) as Loan, Cast(0 as decimal(18,2)) as Staff_Club, Cast(0 as decimal(18,2)) as EB, Cast(0 as decimal(18,2)) as Tea_Deduction, Cast(0 as decimal(18,2)) as Mess_Deduction, Cast(0 as decimal(18,2)) as Cloth_Sale, Cast(0 as decimal(18,2)) as Donation, Cast(0 as decimal(18,2)) as Temp_Donation, Cast(0 as decimal(18,2)) as Ayah, Cast(0 as decimal(18,2)) as Edu_Ben_Fund, Cast(Sum(IsNull(Cast(SalDet.Advance as decimal(18,2)),0)) as decimal(18,2)) as Salary_Advance, Cast(0 as decimal(18,2)) as Star_Health, Cast(0 as decimal(18,2)) as Food_Expense, Cast(0 as decimal(18,2)) as Vehicle_Recovery, Cast(0 as decimal(18,2)) as Uniform_Deduction, Cast(Sum(IsNull(Cast(SalDet.Medical as decimal(18,2)),0)) as decimal(18,2)) as Medical_Treatment, Cast(0 as decimal(18,2)) as Medi_Claim, Cast(0 as decimal(18,2)) as LWF, Cast(0 as decimal(18,2)) as Amenities, Cast(0 as decimal(18,2)) as DRF, Cast(0 as decimal(18,2)) as Guest_House, Cast(Sum(IsNull(Cast(SalDet.TotalDeductions as decimal(18,2)),0)) as decimal(18,2)) as Total_Deduction, Cast(Sum(IsNull(Cast(SalDet.RoundOffNetPay as decimal(18,2)),0)) as decimal(18,2)) as Net_Pay, Cast(Sum(IsNull(Cast(SalDet.ProvidentFund as decimal(18,2)),0)) as decimal(18,2)) as Emp_PF, Cast(Sum(IsNull(Cast(SalDet.EmployeerPFone as decimal(18,2)),0)) as decimal(18,2)) as PF_1, Cast(Sum(IsNull(Cast(SalDet.EmployeerESI as decimal(18,2)),0)) as decimal(18,2)) as ESI_1, Cast(Sum(IsNull(Cast(SalDet.EmployeerPFTwo as decimal(18,2)),0)) as decimal(18,2)) as PF_2, Cast(0 as decimal(18,2)) as ESI_2 from Employee_Mst EmpDet inner join SalaryDetails SalDet on EmpDet.EmpNo=SalDet.EmpNo where SalDet.Ccode='PREMIER' And SalDet.Month='September' AND SalDet.FinancialYear='2026' And SalDet.Lcode='PSW' And EmpDet.CompCode='PREMIER' and EmpDet.LocCode='PSW' and EmpDet.CatName='STAFF' Group by EmpDet.Wages order by EmpDet.Wages Asc
+
+17/11/2026 16:47:47
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * From Admin_User_Rights  where CompCode='PREMIER' And LocCode='PSW' And UserName='Admin' And ModuleID='3' And MenuID='4' And FormName='Download / Clear' And AddRights='1'
+
+17/11/2026 16:47:50
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+
+17/11/2026 17:15:43
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+
+17/11/2026 17:16:38
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+
+18/11/2026 20:21:34
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+
+18/11/2026 21:55:49
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+
+18/11/2026 21:55:49
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Login where Lcode not in ('PRECOT - H') And UserId='Admin' and Password='MTIzNA=='
+
+18/11/2026 21:55:50
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Login where Lcode not in ('PRECOT - H') And UserId='Admin' and Password='MTIzNA=='
+
+18/11/2026 21:55:50
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Login where Lcode not in ('PRECOT - H') And UserId='Admin' and Password='MTIzNA=='
+
+23/11/2026 10:26:47
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000262'
+
+24/11/2026 09:12:31
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+
+24/11/2026 11:30:22
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select Distinct Form_LI_ID from Admin_User_Rights where  ModuleID = '3' And MenuID='2' And UserName='admin' And ViewRights='1' And CompCode='PREMIER' And LocCode='PSW'
+
+07/12/2026 15:15:21
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'12/10/2026',105)  And TokenNo='PWW015659'
+
+07/12/2026 15:20:25
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'03/10/2026',105)  And TokenNo='PWW006830'
+
+07/12/2026 15:21:12
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'21/10/2026',105)  And TokenNo='PWW010696'
+
+07/12/2026 15:26:55
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'06/10/2026',105)  And TokenNo='PWW014619'
+
+07/12/2026 15:31:58
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'15/10/2026',105)  And TokenNo='PWW015531'
+
+07/12/2026 15:36:12
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'03/10/2026',105)  And TokenNo='PWW015960'
+
+07/12/2026 15:43:40
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'19/10/2026',105)  And TokenNo='PWS000702'
+
+07/12/2026 15:50:24
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'18/10/2026',105)  And TokenNo='PWS001280'
+
+07/12/2026 15:53:22
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'01/10/2026',105)  And TokenNo='PWS001131'
+
+07/12/2026 16:04:26
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'24/10/2026',105)  And TokenNo='PWW004935'
+
+07/12/2026 16:07:49
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'15/10/2026',105)  And TokenNo='PWW015274'
+
+07/12/2026 16:19:22
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='-Select-'
+
+07/12/2026 16:19:33
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000262'
+
+07/12/2026 16:20:48
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'07/10/2026',105)  And TokenNo='PWW013517'
+
+07/12/2026 16:23:56
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'01/10/2026',105)  And TokenNo='PWW005987'
+
+07/12/2026 16:27:49
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'24/10/2026',105)  And TokenNo='PWW007772'
+
+07/12/2026 16:30:02
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'25/10/2026',105)  And TokenNo='PWW008823'
+
+07/12/2026 16:33:45
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'02/10/2026',105)  And TokenNo='PWW010671'
+
+07/12/2026 16:36:03
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'19/10/2026',105)  And TokenNo='PWW011827'
+
+07/12/2026 16:38:41
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'24/10/2026',105)  And TokenNo='PWW015389'
+
+07/12/2026 16:40:34
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'19/10/2026',105)  And TokenNo='PWW012783'
+
+07/12/2026 16:47:58
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'10/10/2026',105)  And TokenNo='PWW013743'
+
+07/12/2026 16:50:16
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'06/10/2026',105)  And TokenNo='PWW014089'
+
+07/12/2026 17:03:50
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Delete from OTHours where CCode='PREMIER' And LCode='PSW'  And Convert(Date,TranDate,105)=Convert(Date,'02/11/2026',105)  And TokenNo='PWS001121'
+
+08/12/2026 16:06:18
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='Ranjini' and New_Password='1234'  And isActive='yes'
+
+08/12/2026 16:06:28
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='Ranjini' and New_Password='1234'  And isActive='yes'
+
+08/12/2026 16:06:37
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='Ranjini' and New_Password='1234'  And isActive='yes'
+
+08/12/2026 16:07:13
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='Ranjini' and New_Password='1234'  And isActive='yes'
+
+08/12/2026 16:07:54
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='Ranjini' and New_Password='1234'  And isActive='yes'
+
+08/12/2026 16:10:24
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='Ranjini' and New_Password='1234'  And isActive='yes'
+
+08/12/2026 16:11:13
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='Ranjini' and New_Password=''  And isActive='yes'
+
+08/12/2026 16:11:24
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='Ranjini' and New_Password='1234'  And isActive='yes'
+
+08/12/2026 16:13:48
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='Ranjini' and New_Password='1234'  And isActive='yes'
+
+09/12/2026 08:46:13
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='paris' and New_Password='1234'  And isActive='yes'
+
+15/12/2026 10:49:15
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+SELECT HolidayEligible FROM Employee_Mst WHERE LocCode='PSW' AND CompCode='PREMIER' AND Wages='Canteen Worker' HolidayEligible='Yes'
+
+15/12/2026 10:51:07
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+SELECT HolidayEligible FROM Employee_Mst WHERE LocCode='PSW' AND CompCode='PREMIER' AND Wages='Canteen Worker' HolidayEligible='Yes'
+
+15/12/2026 10:53:05
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+SELECT HolidayEligible FROM Employee_Mst WHERE LocCode='PSW' AND CompCode='PREMIER' AND Wages='Canteen Worker' HolidayEligible='Yes'
+
+15/12/2026 11:18:00
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Insert into AttenanceDetails (DeptName,EmpNo,ExistingCode,Days,Months,FinancialYear,CreatedDate,TotalDays,Ccode,Lcode,NFh,WorkingDays,CL,AbsentDays,weekoff,FromDate,ToDate,Modeval,home,halfNight,FullNight,ThreeSided,OTHoursNew,Fixed_Work_Days,WH_Work_Days,NFH_Work_Days,NFH_Work_Days_Incentive,NFH_Work_Days_Statutory,AEH,LBH,Permission_Hrs,LWW_Days,LWW_D,CH_D) values ('','6409','PWS000135','19.0','November','2026',convert(datetime,getdate(),105),'0','PREMIER','PSW','0','0','0','0','0',convert(datetime,'01/11/2026',105),convert(datetime,'30/11/2026',105),'2','0','0','0','0','0.00','0','0','0','0','0','0','0','0.00','0.00','0.0','0.00')
+
+15/12/2026 16:52:15
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  and Empno='PWS000217' And IsActive='Yes'
+
+15/12/2026 16:52:33
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 16:52:51
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 16:52:51
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 16:53:01
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 16:53:33
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  And Empno='PWS000217' And IsActive='Yes'
+
+15/12/2026 17:07:18
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 17:07:21
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 17:09:52
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Employee_Mst where CompCode='PREMIER'and LocCode='PSW' And MachineID='PWS000217'
+
+15/12/2026 17:09:53
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 17:15:44
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 17:15:51
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 17:17:50
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  and Empno='PWS000217' And IsActive='Yes'
+
+15/12/2026 17:17:58
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 17:18:03
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 17:18:28
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Employee_Mst where CompCode='PREMIER'and LocCode='PSW' And MachineID='PWS000217'
+
+15/12/2026 17:18:28
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 17:23:59
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Insert into SalaryDetails(EmpNo,MachineNo,ExisistingCode,FromBankACNo,FromBankName,FromBranch,ToBankACNo,ToBankName,ToBranch,Cash,Totalworkingdays,BasicandDA,ProvidentFund,HRA,ESI,Conveyance,ProfessionalTax,CCA,IncomeTax,GrossEarnings,SalaryAdvanceTrans,MedicalReimburse,PerIncentive,Allowances1,Allowances2,Allowances3,Allowances4,Allowances5,Deduction1,Deduction2,Deduction3,Deduction4,Deduction5,Messdeduction,Hosteldeduction,LossPay,TotalDeductions,TotalPay,NetPay,SalaryDate,Month,Year,FinancialYear,LeaveDays,LOPDays,TransDate,Ccode, Lcode,OverTime,NFh,FDA,VDA,Advance,Stamp,Unioncg,PfSalary,Words,WorkedDays,Process_Mode,Weekoff,CL,Fbasic,FFDA,FHRA,Emp_PF, FromDate, ToDate, HomeDays,HalfNightAmt,FullNightAmt,SpinningAmt,DayIncentive,ThreesidedAmt,SalaryThrough,Wagestype,Basic_SM,BasicAndDANew,BasicHRA,ConvAllow,EduAllow,MediAllow,BasicRAI,WashingAllow,RoundOffNetPay,OTHoursNew,OTHoursAmtNew,Leave_Credit_Use,Fixed_Work_Days,WH_Work_Days,DedOthers1,DedOthers2,EmployeerPFone,EmployeerPFTwo,EmployeerESI,Leave_Credit_Days,Leave_Credit_Add,Leave_Credit_Type,Basic_Spl_Allowance,Basic_Uniform,Basic_Vehicle_Maintenance,Basic_Communication,Basic_Journ_Perid_Paper, Basic_Incentives,Basic_Incentive_Text,Employeer_ESI_IF,Employee_ESI_IF,Total_Deduction_IF,RoundOffNetPay_IF,Transport_Char_Regular,Misc,M_Ded1,M_Ded2,M_Ded3,TDSAmt,Emp_PF_Goverment,Employeer_PF1_Goverment,Employeer_PF2_Goverment,FixBaseSal,FixDA,FixHRA,FixAllow,FixOtherAllow,FixWA,EMP_VPF,Medical_Treatment,Ayah_Deduction,DRF,Uniform,Electricity,LWF,Cloth_Sales,Amenties,Other_Deduction,Temple_Deduction,Educational_Deduction,Monthly_Advance,LIC_Ded,Gas_Fire_Wood,CL_Food_Ded_3,CL_Food_Ded_4,Agent_Advance,Women_Worker_Club,Marriage_Deduction,Petti_Shop_Deduction,Snacks_Deduction,Staff_Welfare_Fund,Excess_LOP_Deduction,Notice_Pay_Recorvery,Staff_Outside_HRA,Income_Tax,Canteen_Auto,Perform_Inc,Work_Attn_Inc,Motivational_Incentive,SPG_Allowance,Weaving_Allowance,Arrear,Omitted_Wages,Refund,Shift_Allowance,Worker_OT_Days)Values('2950','2950','PWS000217','','','','','','','','0.0','16627','0.00','0','0','0','0','0','0.00','0.00','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','85.50','0','0',convert(datetime,'15/12/2026 00:00:00',105),'November','2026','2026','0','0',Convert(Datetime,'15/12/2026 00:00:00',105),'PREMIER','PSW','0','0','0','0','0','0','0','0.00','Zero Only','16.5','0','0.0','0.0','16627','0.0','0.0','0.00',Convert(Datetime,'01/11/2026 00:00:00',105),Convert(Datetime,'30/11/2026 00:00:00',105),'0.0','0.00','0.00','0.00','0.00','0.00','2','2','26200','0','0','0','0','0','0','0','0','0.00','0','0','0','0','75','0','0','0','0','0','0','','0','0','0','0','0','0','Incentive','0','0','85.50','0','0','0','0','0','0','0.00','0.00','0','0','0','0','0','0','0','0','10.50','0','0','0','0','0','0','0','0','0','0','0','0.00','0.00','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0.00','0','0','0','0','0','0','0','0','0')
+
+15/12/2026 17:24:03
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Insert into SalaryDetails(EmpNo,MachineNo,ExisistingCode,FromBankACNo,FromBankName,FromBranch,ToBankACNo,ToBankName,ToBranch,Cash,Totalworkingdays,BasicandDA,ProvidentFund,HRA,ESI,Conveyance,ProfessionalTax,CCA,IncomeTax,GrossEarnings,SalaryAdvanceTrans,MedicalReimburse,PerIncentive,Allowances1,Allowances2,Allowances3,Allowances4,Allowances5,Deduction1,Deduction2,Deduction3,Deduction4,Deduction5,Messdeduction,Hosteldeduction,LossPay,TotalDeductions,TotalPay,NetPay,SalaryDate,Month,Year,FinancialYear,LeaveDays,LOPDays,TransDate,Ccode, Lcode,OverTime,NFh,FDA,VDA,Advance,Stamp,Unioncg,PfSalary,Words,WorkedDays,Process_Mode,Weekoff,CL,Fbasic,FFDA,FHRA,Emp_PF, FromDate, ToDate, HomeDays,HalfNightAmt,FullNightAmt,SpinningAmt,DayIncentive,ThreesidedAmt,SalaryThrough,Wagestype,Basic_SM,BasicAndDANew,BasicHRA,ConvAllow,EduAllow,MediAllow,BasicRAI,WashingAllow,RoundOffNetPay,OTHoursNew,OTHoursAmtNew,Leave_Credit_Use,Fixed_Work_Days,WH_Work_Days,DedOthers1,DedOthers2,EmployeerPFone,EmployeerPFTwo,EmployeerESI,Leave_Credit_Days,Leave_Credit_Add,Leave_Credit_Type,Basic_Spl_Allowance,Basic_Uniform,Basic_Vehicle_Maintenance,Basic_Communication,Basic_Journ_Perid_Paper, Basic_Incentives,Basic_Incentive_Text,Employeer_ESI_IF,Employee_ESI_IF,Total_Deduction_IF,RoundOffNetPay_IF,Transport_Char_Regular,Misc,M_Ded1,M_Ded2,M_Ded3,TDSAmt,Emp_PF_Goverment,Employeer_PF1_Goverment,Employeer_PF2_Goverment,FixBaseSal,FixDA,FixHRA,FixAllow,FixOtherAllow,FixWA,EMP_VPF,Medical_Treatment,Ayah_Deduction,DRF,Uniform,Electricity,LWF,Cloth_Sales,Amenties,Other_Deduction,Temple_Deduction,Educational_Deduction,Monthly_Advance,LIC_Ded,Gas_Fire_Wood,CL_Food_Ded_3,CL_Food_Ded_4,Agent_Advance,Women_Worker_Club,Marriage_Deduction,Petti_Shop_Deduction,Snacks_Deduction,Staff_Welfare_Fund,Excess_LOP_Deduction,Notice_Pay_Recorvery,Staff_Outside_HRA,Income_Tax,Canteen_Auto,Perform_Inc,Work_Attn_Inc,Motivational_Incentive,SPG_Allowance,Weaving_Allowance,Arrear,Omitted_Wages,Refund,Shift_Allowance,Worker_OT_Days)Values('2950','2950','PWS000217','','','','','','','','0.0','16627','0.00','0','0','0','0','0','0.00','0.00','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','85.50','0','0',convert(datetime,'15/12/2026 00:00:00',105),'November','2026','2026','0','0',Convert(Datetime,'15/12/2026 00:00:00',105),'PREMIER','PSW','0','0','0','0','0','0','0','0.00','Zero Only','16.5','0','0.0','0.0','16627','0.0','0.0','0.00',Convert(Datetime,'01/11/2026 00:00:00',105),Convert(Datetime,'30/11/2026 00:00:00',105),'0.0','0.00','0.00','0.00','0.00','0.00','2','2','26200','0','0','0','0','0','0','0','0','0.00','0','0','0','0','75','0','0','0','0','0','0','','0','0','0','0','0','0','Incentive','0','0','85.50','0','0','0','0','0','0','0.00','0.00','0','0','0','0','0','0','0','0','10.50','0','0','0','0','0','0','0','0','0','0','0','0.00','0.00','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0.00','0','0','0','0','0','0','0','0','0')
+
+15/12/2026 17:59:38
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 17:59:38
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 17:59:53
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  and Empno='PWS000217' And IsActive='Yes'
+
+15/12/2026 18:00:15
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 18:00:15
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 18:00:18
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 18:03:18
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  and Empno='PWS000217' And IsActive='Yes'
+
+15/12/2026 18:03:40
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:03:40
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:03:59
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:03:59
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:05:27
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:05:28
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:05:41
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:05:41
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  and Empno='PWS000217' And IsActive='Yes'
+
+15/12/2026 18:05:45
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:05:45
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:12:43
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 18:12:43
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 18:16:26
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:16:26
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:16:50
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:16:50
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  and Empno='PWS000210' And IsActive='Yes'
+
+15/12/2026 18:17:01
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:17:01
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:17:10
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:17:10
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:28:08
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 18:28:53
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select EL.LeaveType,EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0) [EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D],ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],  ''[Reason],''[TransDate] From EL_Credit_Ledger_Det EL  Inner join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EL.LeaveType='Earned Leave'  And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName,EL.LeaveType 
+
+15/12/2026 18:29:02
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:32:23
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:32:38
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 18:32:42
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 18:40:52
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:40:53
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+ Select 'Casual Leave'[LeaveType],EM.FirstName[EmpName],EL.EL_Year,EL.EmpNo,ISNULL(Sum(EL.Add_Days),0)[EL_Days], ISNULL(Sum(EL.Add_Days),0)[OP_D],ISNULL(Sum(EL.Minus_Days),0)[T_D], ISNULL((Sum(EL.Add_Days)-Sum(EL.Minus_Days)),0)[CL_D],''[Reason],''[TransDate] From CL_Credit_Ledger_Det EL   Inner Join Employee_Mst EM on EL.EmpNo=EM.EmpNo and EM.CompCode=EL.CompCode and EM.LocCode=EL.LocCode  Where EL.EL_Year='2026'  And Convert(Datetime,Trans_Date,103)<=Convert(Datetime,'31/01/2026',103) And EM.CompCode='PREMIER' and EM.LocCode='PSW'  Group by EL.EL_Year,EL.EmpNo,EM.FirstName
+
+15/12/2026 18:52:57
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 18:53:04
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 18:53:52
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Employee_Mst where CompCode='PREMIER'and LocCode='PSW' And MachineID='PWS000217'
+
+15/12/2026 18:53:53
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 18:54:07
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000210'
+
+15/12/2026 18:54:11
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 18:57:57
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Employee_Mst where CompCode='PREMIER'and LocCode='PSW' And MachineID='PWS000217'
+
+15/12/2026 18:58:18
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 18:58:23
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 18:58:26
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 19:00:18
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Employee_Mst where CompCode='PREMIER'and LocCode='PSW' And MachineID='PWS000217'
+
+15/12/2026 19:00:18
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 19:00:56
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Employee_Mst where CompCode='PREMIER'and LocCode='PSW' And MachineID='PWS000217'
+
+15/12/2026 19:00:57
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 19:02:01
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 19:02:51
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 19:02:55
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 19:10:34
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Employee_Mst where CompCode='PREMIER'and LocCode='PSW' And MachineID='PWS000217'
+
+15/12/2026 19:12:19
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:26
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:28
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:28
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:28
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:28
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:29
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:29
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:29
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:30
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:30
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:30
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:31
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:31
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:31
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:32
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:32
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:32
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:33
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:33
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:33
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:34
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:34
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:35
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:35
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:35
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:36
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:36
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:36
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:36
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:37
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:37
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:37
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:38
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:38
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:38
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:12:39
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:13:00
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 19:13:03
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 19:16:07
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:08
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:08
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:08
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:09
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:09
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:09
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:10
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:10
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:10
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:11
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:11
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:11
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:12
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:12
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:13
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:13
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:13
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:14
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:14
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:15
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:15
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:16
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:16
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:16
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:17
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:17
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:17
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:18
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:18
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:19
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:19
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:19
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:20
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:20
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:20
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:16:21
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:12
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:14
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:15
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:15
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:16
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:16
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:16
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:17
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:17
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:18
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:19
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:19
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:20
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:21
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:21
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:22
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:23
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:23
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:23
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:24
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:25
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:25
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:25
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:26
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:26
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:27
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:27
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:28
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:28
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:28
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:29
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:29
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:30
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:30
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:31
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:31
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:21:32
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull(Emp_Management,'0')[ManagementCategory],* from Employee_Mst where CompCode='PREMIER'   and LocCode='PSW' And MachineID='PWS000217' 
+
+15/12/2026 19:28:37
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+15/12/2026 19:28:42
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 14:38:30
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 14:38:33
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 14:39:57
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 14:40:00
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 14:40:07
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 14:40:10
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 14:46:58
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 14:47:02
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 14:48:11
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  and Empno='PWS000217' And IsActive='Yes'
+
+16/12/2026 14:48:39
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  and Empno='PWS000217' And IsActive='Yes'
+
+16/12/2026 15:07:04
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  And EmpNo='PWS000217' And DATENAME(MM,DOJ)=DATENAME(MM,Convert(Date,'01/11/2026',105)) And YEAR(DOJ)=YEAR(Convert(Date,'01/11/2026',105))
+
+16/12/2026 15:12:56
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select LTD.MachineID,LTD.ExistingCode,EM.FirstName,sum(LTD.Present) as Days,EM.DeptCode, EM.DOJ,EM.Weekoff,EM.OTEligible from LogTime_Days LTD inner join Employee_Mst EM on EM.CompCode=LTD.CompCode And EM.LocCode=LTD.LocCode And LTD.MachineID=EM.MachineID and LTD.DeptName=EM.DeptName where LTD.CompCode='PREMIER' And LTD.LocCode='PSW' And EM.CompCode='PREMIER' And EM.LocCode='PSW' And EM.Wages='FOREMAN' And (EM.IsActive='Yes' or CONVERT(DATETIME,EM.DOR,103)>= CONVERT(DATETIME,'01/11/2026',103)) and CONVERT(DATETIME,LTD.Attn_Date_Str,103)>= CONVERT(DATETIME,'01/11/2026',103) And  CONVERT(DATETIME,LTD.Attn_Date_Str,103)<= CONVERT(DATETIME,'30/11/2026',103)  And LTD.Present!='0.0' And LTD.ExistingCode='PWS000217' Group by LTD.MachineID,LTD.ExistingCode,EM.FirstName,EM.DOJ,EM.Weekoff,EM.OTEligible,EM.DeptCode  Order by LTD.ExistingCode Asc
+
+16/12/2026 15:13:34
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select LTD.MachineID,LTD.ExistingCode,EM.FirstName,sum(LTD.Present) as Days,EM.DeptCode, EM.DOJ,EM.Weekoff,EM.OTEligible from LogTime_Days LTD inner join Employee_Mst EM on EM.CompCode=LTD.CompCode And EM.LocCode=LTD.LocCode And LTD.MachineID=EM.MachineID and LTD.DeptName=EM.DeptName where LTD.CompCode='PREMIER' And LTD.LocCode='PSW' And EM.CompCode='PREMIER' And EM.LocCode='PSW' And EM.Wages='FOREMAN' And (EM.IsActive='Yes' or CONVERT(DATETIME,EM.DOR,103)>= CONVERT(DATETIME,'01/11/2026',103)) and CONVERT(DATETIME,LTD.Attn_Date_Str,103)>= CONVERT(DATETIME,'01/11/2026',103) And  CONVERT(DATETIME,LTD.Attn_Date_Str,103)<= CONVERT(DATETIME,'30/11/2026',103)  And LTD.Present!='0.0' And LTD.ExistingCode='PWS000217' Group by LTD.MachineID,LTD.ExistingCode,EM.FirstName,EM.DOJ,EM.Weekoff,EM.OTEligible,EM.DeptCode  Order by LTD.ExistingCode Asc
+
+16/12/2026 15:22:29
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select LTD.MachineID,LTD.ExistingCode,EM.FirstName,sum(LTD.Present) as Days,EM.DeptCode, EM.DOJ,EM.Weekoff,EM.OTEligible from LogTime_Days LTD inner join Employee_Mst EM on EM.CompCode=LTD.CompCode And EM.LocCode=LTD.LocCode And LTD.MachineID=EM.MachineID and LTD.DeptName=EM.DeptName where LTD.CompCode='PREMIER' And LTD.LocCode='PSW' And EM.CompCode='PREMIER' And EM.LocCode='PSW' And EM.Wages='FOREMAN' And (EM.IsActive='Yes' or CONVERT(DATETIME,EM.DOR,103)>= CONVERT(DATETIME,'01/11/2026',103)) and CONVERT(DATETIME,LTD.Attn_Date_Str,103)>= CONVERT(DATETIME,'01/11/2026',103) And  CONVERT(DATETIME,LTD.Attn_Date_Str,103)<= CONVERT(DATETIME,'30/11/2026',103)  And LTD.Present!='0.0' And LTD.ExistingCode='PWS000217' Group by LTD.MachineID,LTD.ExistingCode,EM.FirstName,EM.DOJ,EM.Weekoff,EM.OTEligible,EM.DeptCode  Order by LTD.ExistingCode Asc
+
+16/12/2026 15:39:37
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 15:39:41
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 15:40:43
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 15:41:38
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Insert Into LogTime_IN(CompCode,LocCode,IPAddress,MachineID,TimeIN) Values( 'PREMIER','PSW', '192.168.9.48','2950','2026/11/01 06:55')
+
+16/12/2026 15:41:38
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 15:43:35
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 15:45:07
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 15:52:00
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 15:57:07
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 15:57:09
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 15:59:46
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 16:00:47
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 16:01:11
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 16:13:21
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  And EmpNo='PWS000217' And IsActive='Yes'
+
+16/12/2026 16:13:34
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  And EmpNo='PWS000217' And IsActive='Yes'
+
+16/12/2026 16:15:01
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName from Employee_Mst where CompCode='PREMIER' And LocCode='PSW'  And EmpNo='PWS000217' And IsActive='Yes'
+
+16/12/2026 16:16:52
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 16:37:10
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Insert into SalaryDetails(EmpNo,MachineNo,ExisistingCode,FromBankACNo,FromBankName,FromBranch,ToBankACNo,ToBankName,ToBranch,Cash,Totalworkingdays,BasicandDA,ProvidentFund,HRA,ESI,Conveyance,ProfessionalTax,CCA,IncomeTax,GrossEarnings,SalaryAdvanceTrans,MedicalReimburse,PerIncentive,Allowances1,Allowances2,Allowances3,Allowances4,Allowances5,Deduction1,Deduction2,Deduction3,Deduction4,Deduction5,Messdeduction,Hosteldeduction,LossPay,TotalDeductions,TotalPay,NetPay,SalaryDate,Month,Year,FinancialYear,LeaveDays,LOPDays,TransDate,Ccode, Lcode,OverTime,NFh,FDA,VDA,Advance,Stamp,Unioncg,PfSalary,Words,WorkedDays,Process_Mode,Weekoff,CL,Fbasic,FFDA,FHRA,Emp_PF, FromDate, ToDate, HomeDays,HalfNightAmt,FullNightAmt,SpinningAmt,DayIncentive,ThreesidedAmt,SalaryThrough,Wagestype,Basic_SM,BasicAndDANew,BasicHRA,ConvAllow,EduAllow,MediAllow,BasicRAI,WashingAllow,RoundOffNetPay,OTHoursNew,OTHoursAmtNew,Leave_Credit_Use,Fixed_Work_Days,WH_Work_Days,DedOthers1,DedOthers2,EmployeerPFone,EmployeerPFTwo,EmployeerESI,Leave_Credit_Days,Leave_Credit_Add,Leave_Credit_Type,Basic_Spl_Allowance,Basic_Uniform,Basic_Vehicle_Maintenance,Basic_Communication,Basic_Journ_Perid_Paper, Basic_Incentives,Basic_Incentive_Text,Employeer_ESI_IF,Employee_ESI_IF,Total_Deduction_IF,RoundOffNetPay_IF,Transport_Char_Regular,Misc,M_Ded1,M_Ded2,M_Ded3,TDSAmt,Emp_PF_Goverment,Employeer_PF1_Goverment,Employeer_PF2_Goverment,FixBaseSal,FixDA,FixHRA,FixAllow,FixOtherAllow,FixWA,EMP_VPF,Medical_Treatment,Ayah_Deduction,DRF,Uniform,Electricity,LWF,Cloth_Sales,Amenties,Other_Deduction,Temple_Deduction,Educational_Deduction,Monthly_Advance,LIC_Ded,Gas_Fire_Wood,CL_Food_Ded_3,CL_Food_Ded_4,Agent_Advance,Women_Worker_Club,Marriage_Deduction,Petti_Shop_Deduction,Snacks_Deduction,Staff_Welfare_Fund,Excess_LOP_Deduction,Notice_Pay_Recorvery,Staff_Outside_HRA,Income_Tax,Canteen_Auto,Perform_Inc,Work_Attn_Inc,Motivational_Incentive,SPG_Allowance,Weaving_Allowance,Arrear,Omitted_Wages,Refund,Shift_Allowance,Worker_OT_Days)Values('2950','2950','PWS000217','','','','','','','','0.0','24504','1322.00','0','83','1415','0','0','0.00','22031.00','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','1415.50','0','20616',convert(datetime,'16/12/2026 00:00:00',105),'November','2026','2026','0','0',Convert(Datetime,'16/12/2026 00:00:00',105),'PREMIER','PSW','0','2','0','0','0','0','0','1322.00','Twenty Thousand Six Hundred Sixteen Only','17.0','0','0.0','0.0','24504','0.0','0.0','1322.00',Convert(Datetime,'01/11/2026 00:00:00',105),Convert(Datetime,'30/11/2026 00:00:00',105),'0.0','0.00','0.00','0.00','0.00','0.00','2','2','27700','11016','7351','1415','0','0','0','619','20616','0.00','0','0','0','0','0','0','918','404','359','0','0','','1630','0','0','0','0','0','Incentive','359','83','1415.50','20616','0','0','0','0','0','0.00','1322.00','918','404','12453','1600','8310','1843','0','700','10.50','0','0','0','0','0','0','0','0','0','0','0','0.00','0.00','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0.00','0','0','0','0','0','0','0','0','0')
+
+16/12/2026 16:37:18
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Insert into SalaryDetails(EmpNo,MachineNo,ExisistingCode,FromBankACNo,FromBankName,FromBranch,ToBankACNo,ToBankName,ToBranch,Cash,Totalworkingdays,BasicandDA,ProvidentFund,HRA,ESI,Conveyance,ProfessionalTax,CCA,IncomeTax,GrossEarnings,SalaryAdvanceTrans,MedicalReimburse,PerIncentive,Allowances1,Allowances2,Allowances3,Allowances4,Allowances5,Deduction1,Deduction2,Deduction3,Deduction4,Deduction5,Messdeduction,Hosteldeduction,LossPay,TotalDeductions,TotalPay,NetPay,SalaryDate,Month,Year,FinancialYear,LeaveDays,LOPDays,TransDate,Ccode, Lcode,OverTime,NFh,FDA,VDA,Advance,Stamp,Unioncg,PfSalary,Words,WorkedDays,Process_Mode,Weekoff,CL,Fbasic,FFDA,FHRA,Emp_PF, FromDate, ToDate, HomeDays,HalfNightAmt,FullNightAmt,SpinningAmt,DayIncentive,ThreesidedAmt,SalaryThrough,Wagestype,Basic_SM,BasicAndDANew,BasicHRA,ConvAllow,EduAllow,MediAllow,BasicRAI,WashingAllow,RoundOffNetPay,OTHoursNew,OTHoursAmtNew,Leave_Credit_Use,Fixed_Work_Days,WH_Work_Days,DedOthers1,DedOthers2,EmployeerPFone,EmployeerPFTwo,EmployeerESI,Leave_Credit_Days,Leave_Credit_Add,Leave_Credit_Type,Basic_Spl_Allowance,Basic_Uniform,Basic_Vehicle_Maintenance,Basic_Communication,Basic_Journ_Perid_Paper, Basic_Incentives,Basic_Incentive_Text,Employeer_ESI_IF,Employee_ESI_IF,Total_Deduction_IF,RoundOffNetPay_IF,Transport_Char_Regular,Misc,M_Ded1,M_Ded2,M_Ded3,TDSAmt,Emp_PF_Goverment,Employeer_PF1_Goverment,Employeer_PF2_Goverment,FixBaseSal,FixDA,FixHRA,FixAllow,FixOtherAllow,FixWA,EMP_VPF,Medical_Treatment,Ayah_Deduction,DRF,Uniform,Electricity,LWF,Cloth_Sales,Amenties,Other_Deduction,Temple_Deduction,Educational_Deduction,Monthly_Advance,LIC_Ded,Gas_Fire_Wood,CL_Food_Ded_3,CL_Food_Ded_4,Agent_Advance,Women_Worker_Club,Marriage_Deduction,Petti_Shop_Deduction,Snacks_Deduction,Staff_Welfare_Fund,Excess_LOP_Deduction,Notice_Pay_Recorvery,Staff_Outside_HRA,Income_Tax,Canteen_Auto,Perform_Inc,Work_Attn_Inc,Motivational_Incentive,SPG_Allowance,Weaving_Allowance,Arrear,Omitted_Wages,Refund,Shift_Allowance,Worker_OT_Days)Values('2950','2950','PWS000217','','','','','','','','0.0','24504','1322.00','0','83','1415','0','0','0.00','22031.00','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','1415.50','0','20616',convert(datetime,'16/12/2026 00:00:00',105),'November','2026','2026','0','0',Convert(Datetime,'16/12/2026 00:00:00',105),'PREMIER','PSW','0','2','0','0','0','0','0','1322.00','Twenty Thousand Six Hundred Sixteen Only','17.0','0','0.0','0.0','24504','0.0','0.0','1322.00',Convert(Datetime,'01/11/2026 00:00:00',105),Convert(Datetime,'30/11/2026 00:00:00',105),'0.0','0.00','0.00','0.00','0.00','0.00','2','2','27700','11016','7351','1415','0','0','0','619','20616','0.00','0','0','0','0','0','0','918','404','359','0','0','','1630','0','0','0','0','0','Incentive','359','83','1415.50','20616','0','0','0','0','0','0.00','1322.00','918','404','12453','1600','8310','1843','0','700','10.50','0','0','0','0','0','0','0','0','0','0','0','0.00','0.00','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0.00','0','0','0','0','0','0','0','0','0')
+
+16/12/2026 16:38:27
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Insert into SalaryDetails(EmpNo,MachineNo,ExisistingCode,FromBankACNo,FromBankName,FromBranch,ToBankACNo,ToBankName,ToBranch,Cash,Totalworkingdays,BasicandDA,ProvidentFund,HRA,ESI,Conveyance,ProfessionalTax,CCA,IncomeTax,GrossEarnings,SalaryAdvanceTrans,MedicalReimburse,PerIncentive,Allowances1,Allowances2,Allowances3,Allowances4,Allowances5,Deduction1,Deduction2,Deduction3,Deduction4,Deduction5,Messdeduction,Hosteldeduction,LossPay,TotalDeductions,TotalPay,NetPay,SalaryDate,Month,Year,FinancialYear,LeaveDays,LOPDays,TransDate,Ccode, Lcode,OverTime,NFh,FDA,VDA,Advance,Stamp,Unioncg,PfSalary,Words,WorkedDays,Process_Mode,Weekoff,CL,Fbasic,FFDA,FHRA,Emp_PF, FromDate, ToDate, HomeDays,HalfNightAmt,FullNightAmt,SpinningAmt,DayIncentive,ThreesidedAmt,SalaryThrough,Wagestype,Basic_SM,BasicAndDANew,BasicHRA,ConvAllow,EduAllow,MediAllow,BasicRAI,WashingAllow,RoundOffNetPay,OTHoursNew,OTHoursAmtNew,Leave_Credit_Use,Fixed_Work_Days,WH_Work_Days,DedOthers1,DedOthers2,EmployeerPFone,EmployeerPFTwo,EmployeerESI,Leave_Credit_Days,Leave_Credit_Add,Leave_Credit_Type,Basic_Spl_Allowance,Basic_Uniform,Basic_Vehicle_Maintenance,Basic_Communication,Basic_Journ_Perid_Paper, Basic_Incentives,Basic_Incentive_Text,Employeer_ESI_IF,Employee_ESI_IF,Total_Deduction_IF,RoundOffNetPay_IF,Transport_Char_Regular,Misc,M_Ded1,M_Ded2,M_Ded3,TDSAmt,Emp_PF_Goverment,Employeer_PF1_Goverment,Employeer_PF2_Goverment,FixBaseSal,FixDA,FixHRA,FixAllow,FixOtherAllow,FixWA,EMP_VPF,Medical_Treatment,Ayah_Deduction,DRF,Uniform,Electricity,LWF,Cloth_Sales,Amenties,Other_Deduction,Temple_Deduction,Educational_Deduction,Monthly_Advance,LIC_Ded,Gas_Fire_Wood,CL_Food_Ded_3,CL_Food_Ded_4,Agent_Advance,Women_Worker_Club,Marriage_Deduction,Petti_Shop_Deduction,Snacks_Deduction,Staff_Welfare_Fund,Excess_LOP_Deduction,Notice_Pay_Recorvery,Staff_Outside_HRA,Income_Tax,Canteen_Auto,Perform_Inc,Work_Attn_Inc,Motivational_Incentive,SPG_Allowance,Weaving_Allowance,Arrear,Omitted_Wages,Refund,Shift_Allowance,Worker_OT_Days)Values('2950','2950','PWS000217','','','','','','','','0.0','24504','1322.00','0','83','1415','0','0','0.00','22031.00','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0','1415.50','0','20616',convert(datetime,'16/12/2026 00:00:00',105),'November','2026','2026','0','0',Convert(Datetime,'16/12/2026 00:00:00',105),'PREMIER','PSW','0','2','0','0','0','0','0','1322.00','Twenty Thousand Six Hundred Sixteen Only','17.0','0','0.0','0.0','24504','0.0','0.0','1322.00',Convert(Datetime,'01/11/2026 00:00:00',105),Convert(Datetime,'30/11/2026 00:00:00',105),'0.0','0.00','0.00','0.00','0.00','0.00','2','2','27700','11016','7351','1415','0','0','0','619','20616','0.00','0','0','0','0','0','0','918','404','359','0','0','','1630','0','0','0','0','0','Incentive','359','83','1415.50','20616','0','0','0','0','0','0.00','1322.00','918','404','12453','1600','8310','1843','0','700','10.50','0','0','0','0','0','0','0','0','0','0','0','0.00','0.00','0','0','0','0','0','0','0','0','0','0','0','0','0','0','0.00','0','0','0','0','0','0','0','0','0')
+
+16/12/2026 17:17:53
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 17:17:56
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 17:18:48
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 17:19:33
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 17:20:00
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 17:20:36
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+16/12/2026 17:21:10
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select CatName,DOJ,HolidayEligible from Employee_Mst where CompCode='PREMIER' and LocCode='PSW' and  EmpNo ='PWS000217'
+
+17/12/2026 09:25:52
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull((case when isnull(VPF_Type,0)='2' then cast(((12453 * VPF)/100) as decimal(18,2)) else isnull(VPF,0) end),0) as VPF_Amount from Employee_Mst where Compcode = 'PREMIER' And LocCode = 'PSW' And ExistingCode = 'PWS000217'
+
+17/12/2026 09:32:23
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select isnull((case when isnull(VPF_Type,0)='2' then cast(((12453 * VPF)/100) as decimal(18,2)) else isnull(VPF,0) end),0) as VPF_Amount from Employee_Mst where Compcode = 'PREMIER' And LocCode = 'PSW' And ExistingCode = 'PWS000217'
+
+19/12/2026 09:54:37
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select Distinct Form_LI_ID from Admin_User_Rights where  ModuleID = '3' And MenuID='9' And UserName='PSW' And ViewRights='1' And CompCode='PREMIER' And LocCode='PSW'
+
+19/12/2026 09:54:44
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select * from Employee_Mst where CompCode='PREMIER' And LocCode='PSW' And Wages='Women Worker' And ExistingCode='PWW015668'
+
+19/12/2026 09:55:21
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+
+19/12/2026 11:33:23
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+select Wages,isnull(BaseSalary,'0') as BaseSalary,ExistingCode from Employee_Mst where CompCode='PREMIER' And LocCode='PSW' And Wages in ('Staff','Manager','Foreman') And And ExistingCode='PWS001301'
+
+19/12/2026 11:35:42
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+select Wages,isnull(BaseSalary,'0') as BaseSalary,ExistingCode from Employee_Mst where CompCode='PREMIER' And LocCode='PSW' And Wages in ('Staff','Manager','Foreman') And And ExistingCode='PWS000289'
+
+19/12/2026 11:36:08
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+
+21/12/2026 15:03:55
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='premier' and New_Password='123'  And isActive='yes'
+
+21/12/2026 15:39:30
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select FirstName,EmpNo,DeptName,Designation,Password_Status,CatName,LocCode,CompCode  From Employee_Mst where Empno='admin' and New_Password='123'  And isActive='yes'
+
+21/12/2026 15:46:09
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select ET.EmpTypeCd,ET.EmpType from Employee_Mst ED inner join MstEmployeeType ET on ED.Wages=ET.EmpType  where ED.CompCode='PREMIER' and ED.LocCode='CO' and ED.EmpNo='-Select-'
+
+21/12/2026 19:27:14
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select Distinct Form_LI_ID from Admin_User_Rights where  ModuleID = '3' And MenuID='14' And UserName='admin' And ViewRights='1' And CompCode='PREMIER' And LocCode='CO'
+
+21/12/2026 19:27:29
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Update Login set isLoggedIN='FALSE' where UserID='admin' and  Ccode ='PREMIER' and Lcode='CO'
+
+21/12/2026 19:28:20
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+SELECT Title, FirstName FROM Employee_Mst WHERE ExistingCode = 'admin' AND CompCode = 'PREMIER' AND LocCode = 'CO'
+
+21/12/2026 19:28:36
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+SELECT Title, FirstName FROM Employee_Mst WHERE ExistingCode = 'admin' AND CompCode = 'PREMIER' AND LocCode = 'CO'
+
+21/12/2026 19:28:37
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+SELECT Title, FirstName FROM Employee_Mst WHERE ExistingCode = 'admin' AND CompCode = 'PREMIER' AND LocCode = 'CO'
+
+21/12/2026 19:28:58
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+SELECT Title, FirstName FROM Employee_Mst WHERE ExistingCode = 'admin' AND CompCode = 'PREMIER' AND LocCode = 'CO'
+
+21/12/2026 19:29:13
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+
+21/12/2026 19:30:59
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+
+21/12/2026 19:31:27
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+
+21/12/2026 19:34:17
+Error executing stored procedure: RptEmployeeDetailsMultiple_SP
+Select (Ccode+'-'+Name) as Name,* from CompanyMst
+

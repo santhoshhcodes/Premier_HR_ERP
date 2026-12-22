@@ -1,0 +1,48 @@
+EmpNo		string	100	HOS0820148824
+EmpName	string	225	A.MATHU BALAN
+ExisistingCode	string	50	H20196
+DepartmentNm	string	225	SPINNING
+Designation	string	225	DOFFER
+DOJ		string	30	08/02/2011
+Base		number	8650
+Jan		number	22
+Feb		number	22
+Mar		number	25
+Apr		number	24
+May		number	26
+Jun		number	23
+Jul		number	25
+Aug		number	27
+Sep		number	22
+Oct		number	24
+Nov		number	20
+Dec		number	27
+Total_Days	number	320
+NFH_Days	number	8
+OT_Days		number	32
+WH_Days		number	10
+Jan_WHDays	number	2
+Feb_WHDays	number	5
+Mar_WHDays	number	4
+Apr_WHDays	number	0
+May_WHDays	number	5
+Jun_WHDays	number	3
+Jul_WHDays	number	4
+Aug_WHDays	number	2
+Sep_WHDays	number	0
+Oct_WHDays	number	2
+Nov_WHDays	number	3
+Dec_WHDays	number	4
+Jan_FixedWD	number	26
+Feb_FixedWD	number	26
+Mar_FixedWD	number	26
+Apr_FixedWD	number	26
+May_FixedWD	number	26
+Jun_FixedWD	number	26
+Jul_FixedWD	number	26
+Aug_FixedWD	number	26
+Sep_FixedWD	number	26
+Oct_FixedWD	number	26
+Nov_FixedWD	number	26
+Dec_FixedWD	number	27
+Allowance2_Base	string	225	35

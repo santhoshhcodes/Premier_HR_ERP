@@ -1,0 +1,13 @@
+CompanyName	string	225	Naveen Cotton Mill (P) Ltd
+Location	string	225	UNIT I
+MonthName	string	40	May
+Get_Year	string	30	2015
+Wages_Type	string	70	HOSTEL
+ExistingCode	string	50	H02345
+EmpName		string	225	Sabapathy	
+Department	string	225	STAFF
+Designation	string	225	TIME OFFICE
+DOJ		string	50	23/04/2014
+SPG_Days	number	30
+SPG_PerDay_Amt	number	20
+SPG_Amt		number	600

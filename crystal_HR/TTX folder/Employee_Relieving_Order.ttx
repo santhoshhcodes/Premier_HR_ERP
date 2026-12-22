@@ -1,0 +1,13 @@
+RfID	string	100
+Date	string	100
+MachineID	string	100
+TokenNo	string	100
+Name	string	100
+DeptName	string	100
+Designation	string	100
+Relieved_On_Str	string	100
+Work_From_str	string	100
+Relieved_By	string	100
+Relieved_By_Designation	string	500
+DOR	string	225	12/12/2021
+ResignDate	string	12/12/2022

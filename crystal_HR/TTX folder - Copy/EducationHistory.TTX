@@ -1,0 +1,23 @@
+CompCode		String	100	J.V. GROUP
+LocCode			String	100	J.V. TAPES
+EmpPrefix			String	100	A
+EmpNo			String	100	100
+ExistingCode		String	100	100
+MachineID		String	100	100
+FirstName			String	700	P.GUNASARA
+LastName			String	700	PERATHAP
+MiddleInitial		String	50	P
+DOJ			String	100	27/04/2011
+CatName			String	100	STAFF
+SubCatName		String	100	OUTSIDER
+IsActive			String	100	Yes
+DeptName			String	100	SPINNING
+Designation		String	100	PO
+BaseSalary		String	20	10000.00
+Pursuing		string	120	Pursuing
+University		string	120	University
+Course			string	129	Course
+Department		string	150	Department
+StartYear		string	120	1990
+CompleteYear		string	120	2017
+Status			string	120	Status
