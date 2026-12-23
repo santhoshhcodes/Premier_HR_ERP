@@ -1,4 +1,4 @@
-<%@ Page Title="Employee Report Files" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="Employee_Report_Files.aspx.cs" Inherits="Reports_Employee_Profile" %>
+﻿<%@ Page Title="Employee Report Files" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="Employee_Report_Files.aspx.cs" Inherits="Reports_Employee_Profile" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
 </asp:Content>
@@ -7,6 +7,14 @@
     <script type="text/javascript">
         function SaveMsgAlert(msg) {
             alert(msg);
+        }
+
+        // Submit this one click into a new tab, then restore the form for normal postbacks.
+        function openInNewTab() {
+            var f = document.forms[0];
+            f.target = '_blank';
+            setTimeout(function () { f.target = ''; }, 500);
+            return true;
         }
 
         // Re-initialize Select2 & Datepicker after UpdatePanel postbacks
@@ -142,10 +150,12 @@
                                             <div class="form-group" style="margin-top: 10px;">
                                                 <asp:Button runat="server" ID="btnView" Text="View Report"
                                                     CssClass="btn btn-success" OnClick="btnView_Click" />
+                                                <asp:Button runat="server" ID="btnOpenPdf" Text="View Report" Visible="false"
+                                                    CssClass="btn btn-success" OnClientClick="openInNewTab();" OnClick="btnPdf_Click" />
                                                 <asp:Button runat="server" ID="btnExcel" Text="Export Excel"
                                                     CssClass="btn btn-info" OnClick="btnExcel_Click" />
                                                 <asp:Button runat="server" ID="btnPdf" Text="Export PDF"
-                                                    CssClass="btn btn-warning" OnClick="btnPdf_Click" />
+                                                    CssClass="btn btn-warning" OnClientClick="openInNewTab();" OnClick="btnPdf_Click" />
                                                 <asp:Button runat="server" ID="btnClear" Text="Clear"
                                                     CssClass="btn btn-danger" OnClick="btnClear_Click" />
                                             </div>
@@ -186,6 +196,7 @@
                 <Triggers>
                     <asp:PostBackTrigger ControlID="btnExcel" />
                     <asp:PostBackTrigger ControlID="btnPdf" />
+                    <asp:PostBackTrigger ControlID="btnOpenPdf" />
                 </Triggers>
             </asp:UpdatePanel>
         </section>

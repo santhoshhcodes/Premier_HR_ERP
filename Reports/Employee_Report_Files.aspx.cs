@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
@@ -99,6 +99,12 @@ public partial class Reports_Employee_Profile : System.Web.UI.Page
 
     private void ApplyFilterVisibility()
     {
+        // Form reports open as a PDF in a new tab; grid reports show below the filters.
+        bool isForm = !string.IsNullOrEmpty(ddlReportName.SelectedValue)
+            && ReportFactory.Create(ddlReportName.SelectedValue, _db) is IPrintableReport;
+        btnView.Visible = !isForm;
+        btnOpenPdf.Visible = isForm;
+
         if (string.IsNullOrEmpty(ddlReportName.SelectedValue))
         {
             SetFilterGroups(true, true, true, true, true);
@@ -178,6 +184,16 @@ public partial class Reports_Employee_Profile : System.Web.UI.Page
     protected void btnPdf_Click(object sender, EventArgs e)
     {
         ClearMessage();
+        if (!string.IsNullOrEmpty(ddlReportName.SelectedValue))
+        {
+            IPrintableReport form = ReportFactory.Create(ddlReportName.SelectedValue, _db) as IPrintableReport;
+            if (form != null)
+            {
+                SendFormPdf();
+                return;
+            }
+        }
+
         IEmployeeReport report;
         ReportFilter filter;
         DataTable dt;
@@ -195,6 +211,73 @@ public partial class Reports_Employee_Profile : System.Web.UI.Page
         {
             ShowMessage("PDF export failed: " + ex.Message);
         }
+    }
+
+    // Runs in the new tab: either the PDF itself or a short message saying why there is none.
+    private void SendFormPdf()
+    {
+        Result_Panel.Visible = false;
+        byte[] pdf = null;
+        string name = "Report";
+        string problem = null;
+
+        IEmployeeReport report;
+        ReportFilter filter;
+        DataTable ignored;
+        if (!TryLoadReport(out report, out filter, out ignored, false))
+        {
+            problem = lblMessage.Text;
+        }
+        else
+        {
+            try
+            {
+                IPrintableReport form = (IPrintableReport)report;
+                string html = form.BuildHtml(filter);
+                pdf = FormPdf.Create(html, form.Landscape);
+                name = form.Config.ReportCode;
+                foreach (string warning in form.Warnings)
+                {
+                    System.Diagnostics.Trace.TraceWarning(name + ": " + warning);
+                }
+                if (form.Warnings.Count > 0) LogWarnings(name, form.Warnings);
+            }
+            catch (Exception ex)
+            {
+                problem = "Error creating report: " + ex.Message;
+            }
+        }
+        ClearMessage();
+
+        Response.Clear();
+        if (pdf != null)
+        {
+            Response.ContentType = "application/pdf";
+            Response.AddHeader("content-disposition", "inline; filename=" + name + "_" + DateTime.Now.ToString("yyyyMMdd_HHmm") + ".pdf");
+            Response.BinaryWrite(pdf);
+        }
+        else
+        {
+            Response.ContentType = "text/html";
+            Response.Write("<meta charset='utf-8'><p style='font-family:Segoe UI,sans-serif'>" + Server.HtmlEncode(problem) + "</p>");
+        }
+        Response.Flush();
+        Response.SuppressContent = true;
+        Context.ApplicationInstance.CompleteRequest();
+    }
+
+    private void LogWarnings(string report, List<string> warnings)
+    {
+        try
+        {
+            foreach (string warning in warnings)
+            {
+                System.IO.File.AppendAllText(Server.MapPath("~/App_Data/report_warnings.log"),
+                    DateTime.Now.ToString("yyyy-MM-dd HH:mm") + "  " + report + "  " + warning + Environment.NewLine);
+            }
+        }
+        catch (System.IO.IOException) { }
+        catch (UnauthorizedAccessException) { }
     }
 
     protected void btnClear_Click(object sender, EventArgs e)
@@ -215,6 +298,11 @@ public partial class Reports_Employee_Profile : System.Web.UI.Page
     }
 
     private bool TryLoadReport(out IEmployeeReport report, out ReportFilter filter, out DataTable dt)
+    {
+        return TryLoadReport(out report, out filter, out dt, true);
+    }
+
+    private bool TryLoadReport(out IEmployeeReport report, out ReportFilter filter, out DataTable dt, bool loadData)
     {
         report = null;
         filter = null;
@@ -277,7 +365,7 @@ public partial class Reports_Employee_Profile : System.Web.UI.Page
             filter.EmpType = divEmpType.Visible ? ddlEmpType.SelectedValue : null;
             filter.Status = divStatus.Visible ? ddlStatus.SelectedValue : null;
 
-            dt = report.GetData(filter);
+            dt = loadData ? report.GetData(filter) : null;
             return true;
         }
         catch (Exception ex)

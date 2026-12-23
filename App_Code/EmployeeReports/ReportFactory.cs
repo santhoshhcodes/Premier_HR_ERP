@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 public static class ReportFactory
@@ -9,7 +9,12 @@ public static class ReportFactory
         List<IEmployeeReport> reports = new List<IEmployeeReport>();
         reports.Add(new EmployeeProfileReport(db));
         reports.Add(new BankStatementReport(db));
-        // Add remaining reports here, one class file per report inside App_Code/EmployeeReports/
+        reports.Add(new ServiceRecord(db));
+        reports.Add(new StrengthRegister(db));
+        reports.Add(new FullFinalSettlementReport(db));
+        reports.Add(new Form34Report(db));
+        reports.Add(new GratuityFormFReport(db));
+        reports.Add(new WageStatementReport(db));
         return reports;
     }
 
