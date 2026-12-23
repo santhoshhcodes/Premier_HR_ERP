@@ -1,0 +1,9 @@
+CompanyName	string	150	CompanyName
+LocationName	string	150	LocationName
+DeptName	string	100	DeptName
+Male		Number	1
+Female		Number	1
+Total		Number	1
+SC		Number	1
+ST		Number	1
+Minority	Number	1	

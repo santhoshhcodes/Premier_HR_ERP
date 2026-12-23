@@ -1,0 +1,28 @@
+DepartmentNm	string	225	AutoConer
+ExisistingCode	string	40	C1234
+EmpName	string	225	Rajendran
+WorkedDays	number	6
+NFh		number	0
+OTHoursNew	number	10.4
+Base		number	225
+OTFixed		number	22.13
+BasicandDA	number	2500.00
+OTHoursAmtNew	number	450.00
+DayIncentive	number	0
+allowances1	number	0
+allowances2	number	0
+allowances3	number	0
+allowances4	number	0
+allowances5	number	0
+GrossEarnings	number	3200.00
+Advance		number	0
+Deduction1	number	0
+Deduction2	number	0
+Deduction3	number	0
+Deduction4	number	0
+Deduction5	number	0
+TotalDeductions	number	200
+Roundoff		number	0
+NetPay		number	3000.00
+AEH		number	1
+LBH		number	1

@@ -1,0 +1,9 @@
+Basic		number	245
+Dept		string	225	AutoConer
+Designation	string	225	Sider
+TokenNo		string	225	WL0123
+EmpName		string	225	Parthasarathi. S
+MonthOTHrs	number	23
+SPGTotalHrs	number	12
+OTHrs_Rate	number	2.5
+Food_Allown_Count	number	1

@@ -1,0 +1,46 @@
+CompCode		String	100	J.V. GROUP
+LocCode			String	100	J.V. TAPES
+EmpPrefix		String	100	A
+EmpNo			String	100	100
+ExistingCode		String	100	100
+MachineID		String	100	100
+FirstName			String	700	P.GUNASARA
+LastName			String	700	PERATHAP
+MiddleInitial		String	50	P
+ShiftType			String	100	SHIFT
+Gender			String	100	MALE
+BirthDate			String	100	27/04/2011
+Age			String	100	32
+DOJ			String	100	27/04/2011
+MaritalStatus		String	100	Married
+CatName			String	100	STAFF
+SubCatName		String	100	OUTSIDER
+TypeName		String	100	OUT SIDE
+EmpStatus		String	100	On Roll
+IsActive			String	100	Yes
+DeptName		String	100	SPINNING
+Designation		String	100	PO
+PayPeriod_Desc		String	100	MONTHLY
+BaseSalary		String	20	10000.00
+PFNo			String	100	PF1213
+Nominee			String	700	SureshBabu
+ESINo			String	100	ESi23454
+StdWrkHrs		String	100	8
+OTEligible		String	100	Yes
+Nationality			String	100	Indian
+Qualification		String	100	B.E CS
+Certificate			String	700	Certificate Details
+FamilyDetails		String	700	Family Details
+Address1			String	100	Address1,Chennai
+Address2			String	100	Address2,Coimbatore
+RecuritmentThro		String	100	Mail
+IDMark1			String	100	Face
+IDMark2			String	100	Hand
+BloodGroup		String	100	B(+)
+Handicapped		String	100	No
+Height			String	100	6.5
+Weight			String	100	75
+BankName		String	100	IOB
+BranchCode		String	100	0163
+AccountNo		String	100	16031
+img	BLOB

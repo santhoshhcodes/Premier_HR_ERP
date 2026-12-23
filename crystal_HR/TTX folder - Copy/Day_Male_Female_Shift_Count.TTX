@@ -1,0 +1,16 @@
+CompanyName	string	225	Naveen Cotton Mill (P) Ltd
+LocationName	string	225	UNIT I
+ShiftDate	string	40	21/07/2015
+Shift		string	100	SHIFT1
+Staff_M		number	22
+Staff_F		number	6
+Hostel_M	number	23
+Hostel_F	number	45
+Hostel_AD_M	number	21
+Hostel_AD_F	number	4
+Regular_M	number	8
+Regular_F	number	1
+Regular_AD_M	number	0
+Regular_AD_F	number	67
+Civil_M		number	21
+Civil_F		number	24

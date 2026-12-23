@@ -1,0 +1,10 @@
+Department_Name		string	225	Autoconer
+Designation		string	225	Cone carrier
+UnitI_Min_Wages		number		7040.00
+UnitI_Max_Wages		number		7260.00
+UnitII_Min_Wages	number		5810.00
+UnitII_Max_Wages	number		10170.00
+UnitIII_Min_Wages	number		6010.00
+UnitIII_Max_Wages	number		9310.00
+UnitIV_Min_Wages	number		5280.00
+UnitIV_Max_Wages	number		6250.00

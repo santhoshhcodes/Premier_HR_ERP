@@ -1,0 +1,12 @@
+MachineID	string	225	1450
+ExistingCode	string	225	1450
+FirstName	string	225	Sarathy
+LastName	string	225	M
+Address1	string	225	145, sadsd,sfds
+DeptName	string	225	Production
+Designation	string	225	IT ONE
+Eligible_PF	string	225	1
+PFDOJ		string	225	12/12/2014
+PFNo		string	225	2245/12
+DOJ		string	225	12/12/2014
+Emp_Permn_Date	string	225	12/12/2014

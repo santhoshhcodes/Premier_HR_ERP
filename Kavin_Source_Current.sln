@@ -1,0 +1,41 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.35026.282
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "Kavin_Source_Current", ".", "{17D6BD14-C0FA-440E-A46C-8DB3BC8274A2}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv3.5"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_64861"
+		Debug.AspNetCompiler.PhysicalPath = "..\Kavin_Source_Current\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_64861\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_64861"
+		Release.AspNetCompiler.PhysicalPath = "..\Kavin_Source_Current\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_64861\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "64861"
+		SlnRelativePath = "..\Kavin_Source_Current\"
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{17D6BD14-C0FA-440E-A46C-8DB3BC8274A2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{17D6BD14-C0FA-440E-A46C-8DB3BC8274A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AB744FA8-1D4E-488D-80D4-5B962839C448}
+	EndGlobalSection
+EndGlobal

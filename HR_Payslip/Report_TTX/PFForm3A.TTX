@@ -1,0 +1,19 @@
+EmpNo		string	100	HOS0820148824
+EmpName	string	225	A.MATHU BALAN
+FatherName	string	225	Rajesh
+ExisistingCode	string	50	H20196
+Month		string	20	April
+Month_Str		string	20	Apr-13
+BasicAndDANew	number	8650
+BasicHRA	number	22
+ConvAllow	number	20
+EduAllow		number	25
+MediAllow	number	24
+BasicRAI		number	26
+WashingAllow	number	23
+ProvidentFund	number	234
+EmployeerPFone	number	180
+EmployeerPFTwo	number	547
+FromDate		string	22	22/12/2015
+PFnumber	string	70	TN-29121-A-1038
+EmployeeType	number	1

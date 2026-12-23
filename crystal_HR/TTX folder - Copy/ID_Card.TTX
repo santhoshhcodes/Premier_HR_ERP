@@ -1,0 +1,13 @@
+CompanyName	String	150	Naveen Cotton Mill (P) Ltd.
+LocationName	String	150	UNIT II
+ExistingCode	String	100	123
+EmpName		String	150	V.KALIYAPPAN
+LastName	String	150	VELLAICHAMY
+DOB		String	150	10/06/1979
+Address		String	225	EAST STREET,MARAMPADI,THADICOMBU(PO),VEDASANDUR (VIA),DINDIGUL (DIST) -624 709.
+DeptName	String	150	SPINNING
+Designation	String	150	SIDER
+Blood_Group	String	150	B"+"
+Date_Of_Issue	String	100	01/06/2014
+Photo		BLOB
+Reg_No		string	100	DL 1086

@@ -1,0 +1,36 @@
+Wages	String	50
+Report_Heading	String	100
+Paid_Days	Number
+BA	Number
+CA	Number
+HA	Number
+BAM	Number
+SNA	Number
+Weaving_Allowance	Number
+Vamatex_Allowance	Number
+Arrear_amount	Number
+Weaver_Att_Inc	Number
+TSK_Allowance	Number
+Refund	Number
+Total_Allowance	Number
+PF	Number
+ESI	Number
+PT	Number
+ADV	Number
+MES	Number
+Amenties	Number
+Mask	Number
+Other_Deduction	Number
+UFM	Number
+LWF_EE	Number
+Transport_Advance	Number
+MTA	Number
+WW_Aadhar	Number
+CL_Food_Deduction_2	Number
+Educational_Loan	Number
+Emergency_Loan	Number
+Total_Deductions	Number
+Net_Paid	Number
+OT_Hours	Number
+OTW	Number
+Holiday_Payment	Number

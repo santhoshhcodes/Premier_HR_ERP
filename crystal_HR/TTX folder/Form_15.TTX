@@ -1,0 +1,13 @@
+EmpNo		string	225	1001
+ExistingCode	string	225	1001
+EmpName		string	225	Parthiban V
+FatherName	string	225	Ravichandran S
+DepartmentNm	string	225	INFORMATION TECHNOLOGY
+DOJ		string	225	20/01/2020
+Year_Str	string	225	2021
+Month_Str	string	225	Jan-21
+Basic_Wages	string	225	23423.00
+WorkedDays	string	225	23.0
+LWW_Days	string	225	1.0
+FromDate_S	string	225	01/01/2021
+ToDate_S	string	225	31/01/2021
