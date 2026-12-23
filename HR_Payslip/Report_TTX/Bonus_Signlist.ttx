@@ -1,7 +1,0 @@
-ExisistingCode	string	20	123
-EmpName		string	50	siva
-DepartmentNm	string	40	SPG
-Designation	string	22	SPG
-Dateofjoining	string	20	12/4/23
-signlist_bonus_Amt	number		2345.00
-signlist_exgratia_Amt	number		2300.00
